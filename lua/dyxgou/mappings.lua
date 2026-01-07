@@ -18,8 +18,12 @@ map("n", "<leader>e", "$a", { desc = "Go to the end of the line" })
 map("n", "<leader>j", "_", { desc = "Go to the beginning of the line" })
 map("n", "<C-a>", "ggVG")
 
+-- Quick fix list
+map("n", "<M-j>", "<cmd>cnext<CR>", { desc = "Go to the next qf list item" })
+map("n", "<M-k>", "<cmd>cprev<CR>", { desc = "Go to the prev qf list item" })
+
 -- Copy Stuff around
-map("v", "<leader>y", '\"+y', { desc = "Use pc clipboard" })
+map("v", "<leader>y", '"+y', { desc = "Use pc clipboard" })
 
 -- Windows
 map("n", "<leader>a", "<C-w><Left>", { desc = "Move between windows" })
@@ -40,40 +44,39 @@ map("n", "<leader>pf", builtin.find_files, { desc = "Find files in Telescope" })
 map("n", "<leader>ps", builtin.live_grep, { desc = "Find words in Telescope" })
 map("n", "<leader>pm", builtin.marks, { desc = "Find marks in all buffers" })
 map("n", "<leader>pd", builtin.lsp_document_symbols, { desc = "Find symbols in the current file" })
+map("i", "<C-i>", function()
+	print("hello")
+	builtin.quickfix()
+end, { desc = "Opens the results on a quick fix list" })
 --- Obsidian
 
 map("n", "<leader>oo", "<cmd>ObsidianOpen<CR>", { desc = "Open Obsidian" })
 map("n", "<leader>op", function()
-  return require("obsidian").util.gf_passthrough()
+	return require("obsidian").util.gf_passthrough()
 end, { desc = "Open obisidian wiki link" })
 
 map("n", "<leader>ot", function()
-  return require("obsidian").util.toggle_checkbox()
+	return require("obsidian").util.toggle_checkbox()
 end, { desc = "Toggle obsidian checkbox" })
 
 map("n", "<cr>", function()
-  return require("obsidian").util.smart_action()
+	return require("obsidian").util.smart_action()
 end, { desc = "Toggle obsidian checkbox" })
 
 map("n", "G", "Gzz", { desc = "Go to the bottom of the file and center it" })
 
--- Special keys
-map("i", "<F1>", "<Esc>")
-map("n", "<F1>", "<Esc>")
-map("v", "<F1>", "<Esc>")
-
 function toggleZenMode()
-  local is_zen = false
+	local is_zen = false
 
-  return function()
-    if is_zen then
-      vim.cmd("close")
-    else
-      vim.cmd("ZenMode")
-    end
+	return function()
+		if is_zen then
+			vim.cmd("close")
+		else
+			vim.cmd("ZenMode")
+		end
 
-    is_zen = not is_zen
-  end
+		is_zen = not is_zen
+	end
 end
 
 map("n", "<leader>z", toggleZenMode(), { desc = "Toggle zen mode" })
