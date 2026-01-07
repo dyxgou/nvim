@@ -2,7 +2,7 @@ local mark = require("harpoon.mark")
 local ui = require("harpoon.ui")
 
 require("harpoon").setup({
-  tabline = true,
+	tabline = true,
 })
 require("telescope").load_extension("harpoon")
 
@@ -15,11 +15,11 @@ map("n", "<leader>m", ui.toggle_quick_menu, { desc = "Toggle quick harpoon menu"
 
 -- Enter specific files
 local go_to = function(file)
-  map("n", "<leader>" .. file, function()
-    ui.nav_file(file)
-  end, { desc = "Go to " .. file .. " file" })
+	map("n", "<leader>" .. file, function()
+		ui.nav_file(file)
+	end, { desc = "Go to " .. file .. " file" })
 end
 
 for i = 1, 9, 1 do
-  go_to(i)
+	go_to(i)
 end
