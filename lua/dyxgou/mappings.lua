@@ -46,26 +46,37 @@ map("n", "<leader>ps", builtin.live_grep, { desc = "Find words in Telescope" })
 map("n", "<leader>pm", builtin.marks, { desc = "Find marks in all buffers" })
 map("n", "<leader>pd", builtin.lsp_document_symbols, { desc = "Find symbols in the current file" })
 map("i", "<C-i>", function()
-  builtin.quickfix()
+	builtin.quickfix()
 end, { desc = "Opens the results on a quick fix list" })
 
 map("n", "G", "Gzz", { desc = "Go to the bottom of the file and center it" })
 
 local toggleZenMode = function()
-  local is_zen = false
+	local is_zen = false
 
-  return function()
-    if is_zen then
-      vim.cmd("close")
-    else
-      vim.cmd("ZenMode")
-    end
+	return function()
+		if is_zen then
+			vim.cmd("close")
+		else
+			vim.cmd("ZenMode")
+		end
 
-    is_zen = not is_zen
-  end
+		is_zen = not is_zen
+	end
 end
 
 map("n", "<leader>z", toggleZenMode(), { desc = "Toggle zen mode" })
 
 map("n", "<leader>t", "<cmd>DBUIToggle<CR>", { desc = "Toggle DB UI" })
 map("n", "<leader>n", "<cmd>tabnew<CR>", { desc = "Creates a new tab" })
+
+vim.api.nvim_create_user_command("Redir", function(ctx)
+	local cmdTxt = vim.api.nvim_exec2(ctx.args, { output = true })["output"]
+	local lines = vim.split(cmdTxt, "\n", { plain = true })
+	vim.cmd("new")
+	vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+	vim.opt_local.modified = false
+end, { nargs = "+", complete = "command" })
+
+--- Obsidian
+map("n", "<leader>oo", "<cmd>Obsidian open<CR>", { desc = "Opens current md in obsidian" })

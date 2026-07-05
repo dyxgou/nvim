@@ -3,7 +3,7 @@ return {
 		stop_after_first = true,
 	},
 	formatters_by_ft = {
-		lua = { "stylua", "lua_ls" },
+		lua = { "stylua" },
 		go = { "goimports", "gofmt", "golines", "gofumpt" },
 		javascript = { "prettierd", "prettier" },
 		typescript = { "prettierd", "prettier" },
@@ -18,7 +18,7 @@ return {
 		json = { "jsonlint" },
 		cpp = { "clang-format" },
 		godot = { "gdformat" },
-		markdown = { "markdownlint" },
+		markdown = { "rumdl" },
 		python = function(bufnr)
 			if require("conform").get_formatter_info("ruff_format", bufnr).available then
 				return { "ruff_format" }

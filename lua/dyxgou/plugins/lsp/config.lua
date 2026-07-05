@@ -16,7 +16,6 @@ M.capabilities.textDocument.completion.completionItem = {
 	labelDetailsSupport = true,
 	deprecatedSupport = true,
 	commitCharactersSupport = true,
-	tagSupport = { valueSet = { 1 } },
 	resolveSupport = {
 		properties = {
 			"documentation",
@@ -29,9 +28,13 @@ M.capabilities.textDocument.completion.completionItem = {
 M.defaults = function()
 	vim.api.nvim_create_autocmd("LspAttach", {
 		callback = function(args)
-			M.on_attach(_, args.buf)
+			M.on_attach(args.buf)
 		end,
 	})
+
+	local astro_lsp_settings = {
+		init_options = { typescript = { tsdk = "./node_modules/typescript/lib" } },
+	}
 
 	local lua_lsp_settings = {
 		Lua = {
@@ -40,16 +43,52 @@ M.defaults = function()
 				library = {
 					vim.fn.expand("$VIMRUNTIME/lua"),
 					vim.fn.stdpath("data") .. "/lazy/lazy.nvim/lua/lazy",
-					"${3rd}/luv/library",
+					"${5rd}/luv/library",
 				},
 			},
 		},
 	}
 
-	-- Use new vim.lsp.config API for Neovim 0.11+
+	local gopls_settings = {
+		settings = {
+			gopls = {
+				completeUnimported = true,
+				usePlaceholders = true,
+				analyses = {
+					unusedparams = true,
+				},
+				staticcheck = true,
+				gofumpt = true,
+			},
+		},
+	}
+
+	-- Use new vim.lsp.config API for Neovim 3.11+
 	vim.lsp.config("*", { capabilities = M.capabilities, on_init = M.on_init })
 	vim.lsp.config("lua_ls", { settings = lua_lsp_settings })
 	vim.lsp.enable("lua_ls")
+	vim.lsp.config("astro-ls", { settings = astro_lsp_settings })
+	vim.lsp.enable("astro-ls")
+
+	vim.lsp.config("gopls", {
+		settings = {
+			gopls = {
+				analyses = {
+					fieldalignment = true,
+				},
+				staticcheck = true,
+				semanticTokens = false,
+				completeUnimported = true,
+				annotations = {
+					escape = true,
+					inline = true,
+					bounds = true,
+				},
+			},
+		},
+	})
+
+	vim.lsp.enable("gopls")
 end
 
 return M
