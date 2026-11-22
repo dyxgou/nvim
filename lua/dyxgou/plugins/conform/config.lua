@@ -4,16 +4,18 @@ return {
 	},
 	formatters_by_ft = {
 		lua = { "stylua" },
+		typst = { "typstyle" },
 		go = { "goimports", "gofmt", "golines", "gofumpt" },
-		javascript = { "prettierd", "prettier" },
-		typescript = { "prettierd", "prettier" },
+		astro = { "biome", "prettier" },
+		javascript = { "biome", "prettier" },
+		typescript = { "biome", "prettier" },
+		javascriptreact = { "biome", "prettier" },
+		typescriptreact = { "biome", "prettier" },
+		java = { "google-java-format" },
 		css = { "prettierd", "prettier" },
-		typescriptreact = { "prettierd", "prettier" },
-		astro = { "prettier" },
-		svelte = { "prettier" },
+		svelte = { "biome" },
 		csharp = { "cshapier" },
 		rust = { "rustfmt" },
-		javascriptreact = { "prettierd", "prettier" },
 		sql = { "sql_formatter" },
 		json = { "jsonlint" },
 		cpp = { "clang-format" },
@@ -35,13 +37,5 @@ return {
 	},
 	format_after_save = {
 		lsp_fallback = true,
-	},
-
-	formatters = {
-		prettier = {
-			ft_parsers = {
-				astro = "prettier",
-			},
-		},
 	},
 }

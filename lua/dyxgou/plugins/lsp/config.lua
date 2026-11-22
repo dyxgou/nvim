@@ -32,10 +32,6 @@ M.defaults = function()
 		end,
 	})
 
-	local astro_lsp_settings = {
-		init_options = { typescript = { tsdk = "./node_modules/typescript/lib" } },
-	}
-
 	local lua_lsp_settings = {
 		Lua = {
 			runtime = { version = "LuaJIT" },
@@ -49,26 +45,10 @@ M.defaults = function()
 		},
 	}
 
-	local gopls_settings = {
-		settings = {
-			gopls = {
-				completeUnimported = true,
-				usePlaceholders = true,
-				analyses = {
-					unusedparams = true,
-				},
-				staticcheck = true,
-				gofumpt = true,
-			},
-		},
-	}
-
 	-- Use new vim.lsp.config API for Neovim 3.11+
 	vim.lsp.config("*", { capabilities = M.capabilities, on_init = M.on_init })
 	vim.lsp.config("lua_ls", { settings = lua_lsp_settings })
 	vim.lsp.enable("lua_ls")
-	vim.lsp.config("astro-ls", { settings = astro_lsp_settings })
-	vim.lsp.enable("astro-ls")
 
 	vim.lsp.config("gopls", {
 		settings = {
@@ -89,6 +69,23 @@ M.defaults = function()
 	})
 
 	vim.lsp.enable("gopls")
+
+	vim.lsp.config("astro", {
+		before_init = function(_, config)
+			local util = require("lspconfig.util")
+			local tsdk = util.get_typescript_server_path(config.root_dir)
+			if tsdk == "" then
+				local npm_root = vim.fn.systemlist("npm root -g")
+				if vim.v.shell_error == 0 and npm_root[1] then
+					tsdk = npm_root[1] .. "/typescript/lib"
+				end
+			end
+			config.init_options = config.init_options or {}
+			config.init_options.typescript = config.init_options.typescript or {}
+			config.init_options.typescript.tsdk = tsdk
+		end,
+	})
+	vim.lsp.enable("astro")
 end
 
 return M

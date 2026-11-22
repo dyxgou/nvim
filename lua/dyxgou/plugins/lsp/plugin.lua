@@ -4,6 +4,14 @@ return {
 		{
 			"mason-org/mason.nvim",
 			cmd = { "Mason", "MasonInstall", "MasonUpdate" },
+			ensure_installed = {
+				"tinymist",
+			},
+			npm = {
+				install_args = {
+					{ "--registry", "https://registry.npmjs.org/" },
+				},
+			},
 		},
 	},
 

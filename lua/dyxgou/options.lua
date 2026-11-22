@@ -4,12 +4,11 @@ vim.opt.swapfile = false
 vim.opt.backup = false
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
-  pattern = { "markdown" },
-  callback = function()
-    vim.opt.conceallevel = 0
-  end,
+	pattern = { "markdown" },
+	callback = function()
+		vim.opt.conceallevel = 0
+	end,
 })
-
 
 vim.opt.smartindent = true
 vim.opt.relativenumber = true

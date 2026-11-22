@@ -1,15 +1,14 @@
 local servers = {
 	"lua_ls",
-	"ts_ls",
-	"tailwindcss",
 	"astro",
-	"pyright",
-	"eslint",
+	"tailwindcss",
+	"pylsp",
 	"docker_compose_language_service",
 	"dockerls",
 	"cssls",
 	"kotlin_language_server",
 	"jsonls",
+	"typescript-language-server",
 	"svelte",
 	"jdtls",
 	"html",
@@ -17,7 +16,7 @@ local servers = {
 	"docker_compose_language_service",
 	"clangd",
 	"emmet_language_server",
-	"texlab",
+	"tinymist",
 }
 
 vim.lsp.enable(servers)

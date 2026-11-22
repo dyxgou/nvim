@@ -1,4 +1,5 @@
 local map = vim.keymap.set
+
 local nomap = vim.keymap.del
 
 -- Nvim Keybindings
@@ -80,3 +81,7 @@ end, { nargs = "+", complete = "command" })
 
 --- Obsidian
 map("n", "<leader>oo", "<cmd>Obsidian open<CR>", { desc = "Opens current md in obsidian" })
+
+map("n", "<leader>opt", "<cmd>TypstPreview slide<CR>", { desc = "Toggle typst preview" })
+map("n", "<leader>ops", "<cmd>TypstPreviewStop<CR>", { desc = "Stop typst preview" })
+map("n", "<leader>opc", "<cmd>TypstPreviewSyncCursor<CR>", { desc = "Sync curson on typst preview" })
