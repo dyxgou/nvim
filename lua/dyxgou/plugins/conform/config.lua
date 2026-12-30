@@ -11,6 +11,7 @@ return {
 		typescript = { "biome", "prettier" },
 		javascriptreact = { "biome", "prettier" },
 		typescriptreact = { "biome", "prettier" },
+		yaml = { "oxfmt" },
 		java = { "google-java-format" },
 		css = { "prettierd", "prettier" },
 		svelte = { "biome" },
