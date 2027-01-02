@@ -86,6 +86,28 @@ M.defaults = function()
 		end,
 	})
 	vim.lsp.enable("astro")
+
+	vim.lsp.config("nixd", {
+		cmd = { vim.fn.expand("~/.local/bin/nixd") },
+		filetypes = { "nix" },
+		root_markers = { "flake.nix", ".git" },
+	})
+
+	vim.lsp.enable("nixd")
+
+	vim.filetype.add({
+		filename = {
+			Caddyfile = "caddy",
+		},
+	})
+
+	vim.lsp.config("caddy_ls", {
+		cmd = { "caddy-language-server" },
+		filetypes = { "caddy" },
+		root_markers = { "Caddyfile" },
+	})
+
+	vim.lsp.enable("caddy_ls")
 end
 
 return M
